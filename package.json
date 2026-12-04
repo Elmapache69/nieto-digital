@@ -1,0 +1,18 @@
+{
+  "name": "nieto-digital",
+  "version": "0.2.0",
+  "description": "PWA de ayuda digital y escudo contra estafas para adultos mayores (Melipilla, Chile)",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "start": "npx --yes serve ."
+  },
+  "keywords": [
+    "pwa",
+    "accesibilidad",
+    "adultos-mayores",
+    "antiestafas",
+    "chile"
+  ],
+  "license": "MIT"
+}

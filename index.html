@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f4c81" />
+  <meta name="description" content="Nieto Digital: ayuda con el celular y escudo contra estafas para adultos mayores." />
+  <title>Nieto Digital — Tu escudo en el celular</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <img src="icon.svg" alt="Logo Nieto Digital" class="brand-logo" />
+        <div>
+          <h1 class="brand-title">Nieto Digital</h1>
+          <p class="brand-subtitle">Melipilla · Ayuda segura</p>
+        </div>
+      </div>
+      <button id="btn-font-size" class="a11y-btn" type="button" aria-pressed="false">
+        A+ Letra grande
+      </button>
+    </header>
+
+    <main id="main-content" class="main-content">
+      <!-- VISTA INICIO -->
+      <section id="view-home" class="view active" aria-label="Inicio">
+        <div class="welcome-banner">
+          <p class="welcome-title">¿En qué le puedo ayudar hoy?</p>
+          <p class="welcome-sub">Toque uno de los 4 botones grandes:</p>
+        </div>
+
+        <div class="menu-grid">
+          <button class="menu-card card-danger" data-nav="checker" type="button">
+            <span class="card-icon" aria-hidden="true">🛡️</span>
+            <span class="card-text">
+              <strong>¿Esto es estafa?</strong>
+              <small>Revise un mensaje o llamada sospechosa</small>
+            </span>
+          </button>
+
+          <button class="menu-card card-warning" data-nav="alerts" type="button">
+            <span class="card-icon" aria-hidden="true">📢</span>
+            <span class="card-text">
+              <strong>Alertas recientes</strong>
+              <small>Estafas que están circulando ahora</small>
+            </span>
+          </button>
+
+          <button class="menu-card card-primary" data-nav="guides" type="button">
+            <span class="card-icon" aria-hidden="true">📖</span>
+            <span class="card-text">
+              <strong>Guías paso a paso</strong>
+              <small>WhatsApp, Clave Única y seguridad</small>
+            </span>
+          </button>
+
+          <button class="menu-card card-success" data-nav="help" type="button">
+            <span class="card-icon" aria-hidden="true">📞</span>
+            <span class="card-text">
+              <strong>Pedir ayuda</strong>
+              <small>Escribir por WhatsApp o agendar visita</small>
+            </span>
+          </button>
+        </div>
+
+        <div class="golden-rule" role="note">
+          <strong>Regla de oro:</strong> Nunca entregue claves, códigos de 6 números ni dinero por teléfono o mensaje.
+        </div>
+
+        <div id="install-banner" class="install-banner hidden">
+          <p>Instale <strong>Nieto Digital</strong> en su pantalla para abrirla con un toque.</p>
+          <button id="btn-install" class="btn btn-primary" type="button">📲 Instalar en mi celular</button>
+        </div>
+      </section>
+
+      <!-- VISTA VERIFICADOR DE ESTAFAS -->
+      <section id="view-checker" class="view" aria-label="Verificador de estafas">
+        <button class="btn-back" data-nav="home" type="button">⬅️ Volver al inicio</button>
+        <h2 class="section-title">🛡️ ¿Esto es estafa?</h2>
+
+        <div class="panel">
+          <label for="scam-text" class="field-label">
+            <strong>Opción 1:</strong> Pegue aquí el mensaje raro que recibió
+          </label>
+          <textarea
+            id="scam-text"
+            class="scam-textarea"
+            rows="4"
+            placeholder="Ejemplo: Su cuenta BancoEstado fue bloqueada, entre a este enlace..."
+          ></textarea>
+          <div class="btn-row">
+            <button id="btn-analyze-text" class="btn btn-primary" type="button">🔍 Revisar mensaje</button>
+            <button id="btn-clear-text" class="btn btn-secondary" type="button">Borrar</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <p class="field-label"><strong>Opción 2:</strong> O marque lo que está pasando</p>
+          <label class="check-item">
+            <input type="checkbox" id="chk-link" />
+            <span>Trae un enlace azul para apretar (http / bit.ly / link)</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" id="chk-code" />
+            <span>Le piden un código de 6 números, su clave o su RUT/clave</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" id="chk-urgent" />
+            <span>Le dicen que es URGENTE, que ganó un premio o que deposite plata</span>
+          </label>
+          <button id="btn-analyze-checks" class="btn btn-primary full-width" type="button">
+            Ver resultado
+          </button>
+        </div>
+
+        <div id="checker-result" class="result-box hidden" aria-live="polite"></div>
+      </section>
+
+      <!-- VISTA ALERTAS -->
+      <section id="view-alerts" class="view" aria-label="Alertas recientes">
+        <button class="btn-back" data-nav="home" type="button">⬅️ Volver al inicio</button>
+        <h2 class="section-title">📢 Alertas recientes</h2>
+        <p class="section-intro">Estas son las estafas más repetidas hoy. Toque <strong>Escuchar</strong> si prefiere oírlas.</p>
+        <div id="alerts-list" class="stack-list"></div>
+      </section>
+
+      <!-- VISTA GUÍAS -->
+      <section id="view-guides" class="view" aria-label="Guías paso a paso">
+        <button class="btn-back" data-nav="home" type="button">⬅️ Volver al inicio</button>
+        <h2 class="section-title">📖 Guías paso a paso</h2>
+        <div id="guides-list" class="stack-list"></div>
+      </section>
+
+      <!-- VISTA PEDIR AYUDA -->
+      <section id="view-help" class="view" aria-label="Pedir ayuda">
+        <button class="btn-back" data-nav="home" type="button">⬅️ Volver al inicio</button>
+        <h2 class="section-title">📞 Pedir ayuda</h2>
+
+        <div class="panel">
+          <h3>Escribir a Nieto Digital</h3>
+          <p>¿Tiene dudas con un mensaje o necesita que vayamos a su casa en Melipilla?</p>
+          <a id="wa-direct-link" class="btn btn-whatsapp full-width" href="#" target="_blank" rel="noopener">
+            💬 Enviar WhatsApp ahora
+          </a>
+        </div>
+
+        <div class="panel membership-card">
+          <h3>🛡️ Membresía Escudo Digital</h3>
+          <p class="price-tag">$5.000 al año</p>
+          <ul class="simple-list">
+            <li>Alertas semanales de estafas nuevas por WhatsApp.</li>
+            <li>Línea "¿Esto es estafa?" para mandar pantallazos.</li>
+            <li>Guías paso a paso en letra grande.</li>
+            <li>Descuento en visitas a domicilio ($8.000 en vez de $10.000).</li>
+          </ul>
+          <a id="wa-member-link" class="btn btn-primary full-width" href="#" target="_blank" rel="noopener">
+            Quiero inscribirme ($5.000/año)
+          </a>
+        </div>
+
+        <div class="panel">
+          <h3>🚨 Números de emergencia en Chile</h3>
+          <div class="emergency-grid">
+            <a href="tel:133" class="btn btn-secondary">🚓 Carabineros: 133</a>
+            <a href="tel:134" class="btn btn-secondary">🔎 PDI: 134</a>
+          </div>
+          <p class="small-note">Si entregó claves bancarias por error, llame de inmediato al número de emergencia de su banco para bloquear sus tarjetas.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
