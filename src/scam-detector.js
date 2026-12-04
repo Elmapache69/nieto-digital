@@ -62,7 +62,7 @@ export function analyzeScamText(rawText) {
   if (typeof rawText !== "string" || !rawText.trim()) {
     return {
       level: "empty",
-      title: "⚠️ Escriba o pegue un mensaje primero",
+      title: "Escriba o pegue un mensaje primero",
       advice:
         "Si no puede copiar el mensaje, use la Opción 2 de abajo marcando las casillas.",
       reasons: [],
@@ -102,7 +102,7 @@ export function analyzeScamText(rawText) {
   if (score >= 3 || reasons.length >= 2) {
     return {
       level: "danger",
-      title: "🔴 ALERTA: Muy probable estafa",
+      title: "Alerta: muy probable estafa",
       advice: `No responda ni apriete enlaces. Señales detectadas: ${reasons.join(", ")}. Bórrelo o consúltenos por WhatsApp.`,
       reasons,
       score
@@ -112,7 +112,7 @@ export function analyzeScamText(rawText) {
   if (reasons.length === 1) {
     return {
       level: "warning",
-      title: "🟡 TENGA CUIDADO: Puede ser engaño",
+      title: "Precaución: posible engaño",
       advice: `Se detectó una señal de alerta (${reasons[0]}). No entregue datos y confirme primero con su familia o con Nieto Digital.`,
       reasons,
       score
@@ -125,7 +125,7 @@ export function analyzeScamText(rawText) {
 
   return {
     level: "safe",
-    title: "🟢 No se ven señales típicas de estafa",
+    title: "No se ven señales típicas de estafa",
     advice: `${officialNote.trimStart()} recuerde: nunca entregue claves, códigos de 6 números ni dinero sin confirmar antes.`,
     reasons: [],
     score: 0
@@ -147,7 +147,7 @@ export function analyzeChecklist({
   if (asksCodeOrKey || count >= 2) {
     return {
       level: "danger",
-      title: "🔴 PELIGRO: Es casi seguro una estafa",
+      title: "Peligro: es casi seguro una estafa",
       advice:
         "Cuelgue o borre el mensaje de inmediato. Ningún banco ni institución seria pide códigos o claves así."
     };
@@ -156,7 +156,7 @@ export function analyzeChecklist({
   if (count === 1) {
     return {
       level: "warning",
-      title: "🟡 PRECAUCIÓN: Mejor no responder todavía",
+      title: "Precaución: mejor no responder todavía",
       advice:
         "Tómese 5 minutos y confirme llamando al número antiguo de su familiar o al teléfono oficial de su banco."
     };

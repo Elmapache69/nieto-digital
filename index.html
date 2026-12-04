@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#0f4c81" />
+  <meta name="theme-color" content="#0f3d6e" />
   <meta name="description" content="Nieto Digital: ayuda con el celular y escudo contra estafas para adultos mayores." />
   <title>Nieto Digital — Tu escudo en el celular</title>
   <link rel="manifest" href="manifest.webmanifest" />
@@ -15,7 +15,12 @@
   <div class="app-shell">
     <header class="topbar">
       <div class="brand">
-        <img src="icon.svg" alt="Logo Nieto Digital" class="brand-logo" />
+        <div class="brand-logo" aria-hidden="true">
+          <svg class="ui-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </div>
         <div>
           <h1 class="brand-title">Nieto Digital</h1>
           <p class="brand-subtitle">Melipilla · Ayuda segura</p>
@@ -23,10 +28,19 @@
       </div>
       <div class="a11y-actions" role="group" aria-label="Opciones de lectura y pantalla">
         <button id="btn-font-size" class="a11y-btn" type="button" aria-pressed="false">
-          A+ Letra grande
+          <svg class="ui-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="4 7 4 4 20 4 20 7"/>
+            <line x1="9" x2="15" y1="20" y2="20"/>
+            <line x1="12" x2="12" y1="4" y2="20"/>
+          </svg>
+          <span>Letra grande</span>
         </button>
         <button id="btn-high-contrast" class="a11y-btn" type="button" aria-pressed="false">
-          🌓 Alto contraste
+          <svg class="ui-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M12 18a6 6 0 0 0 0-12v12z"/>
+          </svg>
+          <span>Alto contraste</span>
         </button>
       </div>
     </header>
@@ -36,39 +50,79 @@
       <section id="view-home" class="view active" aria-label="Inicio">
         <div class="welcome-banner">
           <p class="welcome-title">¿En qué le puedo ayudar hoy?</p>
-          <p class="welcome-sub">Toque uno de los 4 botones grandes:</p>
+          <p class="welcome-sub">Seleccione una de las 4 opciones:</p>
         </div>
 
         <div class="menu-grid">
-          <button class="menu-card card-danger" data-nav="checker" type="button">
-            <span class="card-icon" aria-hidden="true">🛡️</span>
+          <button class="menu-card" data-nav="checker" type="button">
+            <span class="card-icon icon-danger" aria-hidden="true">
+              <svg class="ui-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>
+                <path d="M12 8v4"/>
+                <path d="M12 16h.01"/>
+              </svg>
+            </span>
             <span class="card-text">
               <strong>¿Esto es estafa?</strong>
               <small>Revise un mensaje o llamada sospechosa</small>
             </span>
+            <span class="card-chevron" aria-hidden="true">
+              <svg class="ui-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m9 18 6-6-6-6"/>
+              </svg>
+            </span>
           </button>
 
-          <button class="menu-card card-warning" data-nav="alerts" type="button">
-            <span class="card-icon" aria-hidden="true">📢</span>
+          <button class="menu-card" data-nav="alerts" type="button">
+            <span class="card-icon icon-warning" aria-hidden="true">
+              <svg class="ui-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m3 11 18-5v12L3 14v-3z"/>
+                <path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>
+              </svg>
+            </span>
             <span class="card-text">
               <strong>Alertas recientes</strong>
               <small>Estafas que están circulando ahora</small>
             </span>
+            <span class="card-chevron" aria-hidden="true">
+              <svg class="ui-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m9 18 6-6-6-6"/>
+              </svg>
+            </span>
           </button>
 
-          <button class="menu-card card-primary" data-nav="guides" type="button">
-            <span class="card-icon" aria-hidden="true">📖</span>
+          <button class="menu-card" data-nav="guides" type="button">
+            <span class="card-icon icon-primary" aria-hidden="true">
+              <svg class="ui-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 7v14"/>
+                <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>
+              </svg>
+            </span>
             <span class="card-text">
               <strong>Guías paso a paso</strong>
               <small>WhatsApp, Clave Única y seguridad</small>
             </span>
+            <span class="card-chevron" aria-hidden="true">
+              <svg class="ui-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m9 18 6-6-6-6"/>
+              </svg>
+            </span>
           </button>
 
-          <button class="menu-card card-success" data-nav="help" type="button">
-            <span class="card-icon" aria-hidden="true">📞</span>
+          <button class="menu-card" data-nav="help" type="button">
+            <span class="card-icon icon-success" aria-hidden="true">
+              <svg class="ui-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+            </span>
             <span class="card-text">
               <strong>Pedir ayuda</strong>
-              <small>Escribir por WhatsApp o agendar visita</small>
+              <small>Llamar a un familiar o escribir por WhatsApp</small>
+            </span>
+            <span class="card-chevron" aria-hidden="true">
+              <svg class="ui-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m9 18 6-6-6-6"/>
+              </svg>
             </span>
           </button>
         </div>
@@ -79,14 +133,28 @@
 
         <div id="install-banner" class="install-banner hidden">
           <p>Instale <strong>Nieto Digital</strong> en su pantalla para abrirla con un toque.</p>
-          <button id="btn-install" class="btn btn-primary" type="button">📲 Instalar en mi celular</button>
+          <button id="btn-install" class="btn btn-primary full-width" type="button">Instalar en mi celular</button>
         </div>
       </section>
 
       <!-- VISTA VERIFICADOR DE ESTAFAS -->
       <section id="view-checker" class="view" aria-label="Verificador de estafas">
-        <button class="btn-back" data-nav="home" type="button">⬅️ Volver al inicio</button>
-        <h2 class="section-title">🛡️ ¿Esto es estafa?</h2>
+        <button class="btn-back" data-nav="home" type="button">
+          <svg class="ui-icon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m12 19-7-7 7-7"/>
+            <path d="M19 12H5"/>
+          </svg>
+          <span>Volver al inicio</span>
+        </button>
+
+        <h2 class="section-title title-with-icon">
+          <svg class="ui-icon title-icon-danger" xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>
+            <path d="M12 8v4"/>
+            <path d="M12 16h.01"/>
+          </svg>
+          <span>¿Esto es estafa?</span>
+        </h2>
 
         <div class="panel">
           <label for="scam-text" class="field-label">
@@ -99,7 +167,13 @@
             placeholder="Ejemplo: Su cuenta BancoEstado fue bloqueada, entre a este enlace..."
           ></textarea>
           <div class="btn-row">
-            <button id="btn-analyze-text" class="btn btn-primary" type="button">🔍 Revisar mensaje</button>
+            <button id="btn-analyze-text" class="btn btn-primary" type="button">
+              <svg class="ui-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"/>
+                <path d="m21 21-4.3-4.3"/>
+              </svg>
+              <span>Revisar mensaje</span>
+            </button>
             <button id="btn-clear-text" class="btn btn-secondary" type="button">Borrar</button>
           </div>
         </div>
@@ -128,26 +202,69 @@
 
       <!-- VISTA ALERTAS -->
       <section id="view-alerts" class="view" aria-label="Alertas recientes">
-        <button class="btn-back" data-nav="home" type="button">⬅️ Volver al inicio</button>
-        <h2 class="section-title">📢 Alertas recientes</h2>
+        <button class="btn-back" data-nav="home" type="button">
+          <svg class="ui-icon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m12 19-7-7 7-7"/>
+            <path d="M19 12H5"/>
+          </svg>
+          <span>Volver al inicio</span>
+        </button>
+        <h2 class="section-title title-with-icon">
+          <svg class="ui-icon title-icon-warning" xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m3 11 18-5v12L3 14v-3z"/>
+            <path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>
+          </svg>
+          <span>Alertas recientes</span>
+        </h2>
         <p class="section-intro">Estas son las estafas más repetidas hoy. Toque <strong>Escuchar</strong> si prefiere oírlas.</p>
         <div id="alerts-list" class="stack-list"></div>
       </section>
 
       <!-- VISTA GUÍAS -->
       <section id="view-guides" class="view" aria-label="Guías paso a paso">
-        <button class="btn-back" data-nav="home" type="button">⬅️ Volver al inicio</button>
-        <h2 class="section-title">📖 Guías paso a paso</h2>
+        <button class="btn-back" data-nav="home" type="button">
+          <svg class="ui-icon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m12 19-7-7 7-7"/>
+            <path d="M19 12H5"/>
+          </svg>
+          <span>Volver al inicio</span>
+        </button>
+        <h2 class="section-title title-with-icon">
+          <svg class="ui-icon title-icon-primary" xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 7v14"/>
+            <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>
+          </svg>
+          <span>Guías paso a paso</span>
+        </h2>
         <div id="guides-list" class="stack-list"></div>
       </section>
 
       <!-- VISTA PEDIR AYUDA -->
       <section id="view-help" class="view" aria-label="Pedir ayuda">
-        <button class="btn-back" data-nav="home" type="button">⬅️ Volver al inicio</button>
-        <h2 class="section-title">📞 Pedir ayuda</h2>
+        <button class="btn-back" data-nav="home" type="button">
+          <svg class="ui-icon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m12 19-7-7 7-7"/>
+            <path d="M19 12H5"/>
+          </svg>
+          <span>Volver al inicio</span>
+        </button>
+        <h2 class="section-title title-with-icon">
+          <svg class="ui-icon title-icon-success" xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+          <span>Pedir ayuda</span>
+        </h2>
 
         <div class="panel family-card">
-          <h3>👨‍👩‍👧 Mi contacto familiar de confianza</h3>
+          <h3 class="title-with-icon">
+            <svg class="ui-icon title-icon-primary" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+            <span>Mi contacto familiar de confianza</span>
+          </h3>
           <p class="small-note">Guarde el número de un hijo, nieto o familiar para llamarlo o escribirle con un toque.</p>
 
           <div id="family-saved" class="family-saved hidden">
@@ -155,13 +272,13 @@
               Contacto guardado: <strong id="family-display-name"></strong> (<span id="family-display-phone"></span>)
             </p>
             <a id="btn-family-wa" class="btn btn-whatsapp full-width" href="#" target="_blank" rel="noopener">
-              💬 Escribir por WhatsApp
+              Escribir por WhatsApp
             </a>
             <a id="btn-family-call" class="btn btn-primary full-width" href="#">
-              📞 Llamar ahora
+              Llamar ahora
             </a>
             <button id="btn-family-edit" class="btn btn-secondary full-width" type="button">
-              ✏️ Cambiar contacto
+              Cambiar contacto
             </button>
           </div>
 
@@ -193,7 +310,7 @@
 
             <div class="btn-row">
               <button id="btn-family-save" class="btn btn-primary" type="submit">
-                💾 Guardar contacto
+                Guardar contacto
               </button>
               <button id="btn-family-cancel" class="btn btn-secondary hidden" type="button">
                 Cancelar
@@ -206,12 +323,21 @@
           <h3>Escribir a Nieto Digital</h3>
           <p>¿Tiene dudas con un mensaje o necesita que vayamos a su casa en Melipilla?</p>
           <a id="wa-direct-link" class="btn btn-whatsapp full-width" href="#" target="_blank" rel="noopener">
-            💬 Enviar WhatsApp ahora
+            <svg class="ui-icon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>
+            </svg>
+            <span>Enviar WhatsApp ahora</span>
           </a>
         </div>
 
         <div class="panel membership-card">
-          <h3>🛡️ Membresía Escudo Digital</h3>
+          <h3 class="title-with-icon">
+            <svg class="ui-icon title-icon-primary" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>
+              <path d="m9 12 2 2 4-4"/>
+            </svg>
+            <span>Membresía Escudo Digital</span>
+          </h3>
           <p class="price-tag">$5.000 al año</p>
           <ul class="simple-list">
             <li>Alertas semanales de estafas nuevas por WhatsApp.</li>
@@ -225,10 +351,10 @@
         </div>
 
         <div class="panel">
-          <h3>🚨 Números de emergencia en Chile</h3>
+          <h3>Números de emergencia en Chile</h3>
           <div class="emergency-grid">
-            <a href="tel:133" class="btn btn-secondary">🚓 Carabineros: 133</a>
-            <a href="tel:134" class="btn btn-secondary">🔎 PDI: 134</a>
+            <a href="tel:133" class="btn btn-secondary">Carabineros: 133</a>
+            <a href="tel:134" class="btn btn-secondary">PDI: 134</a>
           </div>
           <p class="small-note">Si entregó claves bancarias por error, llame de inmediato al número de emergencia de su banco para bloquear sus tarjetas.</p>
         </div>
@@ -237,7 +363,10 @@
   </div>
 
   <button id="btn-stop-speech" class="btn-stop-speech hidden" type="button">
-    ⏹️ Detener voz
+    <svg class="ui-icon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect width="14" height="14" x="5" y="5" rx="2"/>
+    </svg>
+    <span>Detener voz</span>
   </button>
 
   <script type="module" src="app.js"></script>

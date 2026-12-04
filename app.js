@@ -1,5 +1,6 @@
 import { analyzeScamText, analyzeChecklist } from "./src/scam-detector.js";
 import { ALERTS, GUIDES } from "./src/data.js";
+import { ICONS } from "./src/icons.js";
 
 // =============================================================
 // CONFIGURACIÓN PERSONAL (cambia este número por tu WhatsApp)
@@ -15,6 +16,19 @@ const STORAGE_KEYS = {
   highContrast: "nieto_high_contrast",
   familyContact: "nieto_family_contact"
 };
+
+function setButtonContent(element, iconSvg, text) {
+  element.innerHTML = iconSvg;
+  const label = document.createElement("span");
+  label.textContent = text;
+  element.appendChild(label);
+}
+
+function stripLeadingEmojis(text) {
+  return String(text || "")
+    .replace(/^(?:[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\s]+)/u, "")
+    .trim();
+}
 
 // --- Navegación ---
 const views = document.querySelectorAll(".view");
@@ -194,12 +208,16 @@ function renderFamilyCard() {
   if (contact) {
     familyDisplayName.textContent = contact.name;
     familyDisplayPhone.textContent = `+${contact.phone}`;
-    btnFamilyWa.textContent = `💬 Escribir a ${contact.name} por WhatsApp`;
+    setButtonContent(
+      btnFamilyWa,
+      ICONS.messageCircle,
+      `Escribir a ${contact.name} por WhatsApp`
+    );
     btnFamilyWa.href = buildWhatsAppUrlForNumber(
       contact.phone,
       `Hola ${contact.name}, ¿me puedes ayudar con una duda en mi celular?`
     );
-    btnFamilyCall.textContent = `📞 Llamar a ${contact.name}`;
+    setButtonContent(btnFamilyCall, ICONS.phone, `Llamar a ${contact.name}`);
     btnFamilyCall.href = `tel:+${contact.phone}`;
 
     familySavedBox.classList.remove("hidden");
@@ -259,13 +277,25 @@ renderFamilyCard();
 const scamInput = document.getElementById("scam-text");
 const resultBox = document.getElementById("checker-result");
 
+function getResultIcon(visualLevel) {
+  if (visualLevel === "danger") return ICONS.alertCircle;
+  if (visualLevel === "safe") return ICONS.checkCircle;
+  return ICONS.info;
+}
+
 function renderResult(level, title, advice, sampleText) {
   const visualLevel = level === "empty" ? "warning" : level;
+  const cleanTitle = stripLeadingEmojis(title);
   resultBox.className = `result-box result-${visualLevel}`;
   resultBox.innerHTML = "";
 
+  const header = document.createElement("div");
+  header.className = "result-header";
+  header.innerHTML = getResultIcon(visualLevel);
+
   const heading = document.createElement("h3");
-  heading.textContent = title;
+  heading.textContent = cleanTitle;
+  header.appendChild(heading);
 
   const body = document.createElement("p");
   body.textContent = advice;
@@ -276,13 +306,13 @@ function renderResult(level, title, advice, sampleText) {
   speakBtn.type = "button";
   speakBtn.className = "btn-speak";
   speakBtn.id = "btn-speak-result";
-  speakBtn.textContent = "🔊 Escuchar";
+  setButtonContent(speakBtn, ICONS.volume, "Escuchar");
   speakBtn.addEventListener("click", () => {
-    speakText(`${title}. ${advice}`);
+    speakText(`${cleanTitle}. ${advice}`);
   });
   speakRow.appendChild(speakBtn);
 
-  resultBox.append(heading, body, speakRow);
+  resultBox.append(header, body, speakRow);
 
   const family = getFamilyContact();
   if (family) {
@@ -295,7 +325,7 @@ function renderResult(level, title, advice, sampleText) {
     familyLink.href = buildWhatsAppUrlForNumber(family.phone, familyMsg);
     familyLink.target = "_blank";
     familyLink.rel = "noopener";
-    familyLink.textContent = `💬 Preguntar a ${family.name}`;
+    setButtonContent(familyLink, ICONS.messageCircle, `Preguntar a ${family.name}`);
     resultBox.appendChild(familyLink);
   }
 
@@ -308,10 +338,11 @@ function renderResult(level, title, advice, sampleText) {
   nietoLink.href = buildWhatsAppUrl(nietoMsg);
   nietoLink.target = "_blank";
   nietoLink.rel = "noopener";
-  nietoLink.textContent = "💬 Consultar a Nieto Digital";
+  setButtonContent(nietoLink, ICONS.messageCircle, "Consultar a Nieto Digital");
   resultBox.appendChild(nietoLink);
 
   resultBox.classList.remove("hidden");
+  resultBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
 
 document.getElementById("btn-analyze-text").addEventListener("click", () => {
@@ -348,9 +379,11 @@ ALERTS.forEach((item) => {
     <span class="badge badge-danger">${item.badge}</span>
     <h3>${item.title}</h3>
     <p>${item.summary}</p>
-    <button type="button" class="btn-speak">🔊 Escuchar alerta</button>
+    <button type="button" class="btn-speak"></button>
   `;
-  card.querySelector(".btn-speak").addEventListener("click", () => {
+  const speakBtn = card.querySelector(".btn-speak");
+  setButtonContent(speakBtn, ICONS.volume, "Escuchar alerta");
+  speakBtn.addEventListener("click", () => {
     speakText(`${item.title}. ${item.summary}`);
   });
   alertsList.appendChild(card);
@@ -365,9 +398,11 @@ GUIDES.forEach((guide) => {
   card.innerHTML = `
     <h3>${guide.title}</h3>
     <ol>${stepsHtml}</ol>
-    <button type="button" class="btn-speak">🔊 Escuchar guía</button>
+    <button type="button" class="btn-speak"></button>
   `;
-  card.querySelector(".btn-speak").addEventListener("click", () => {
+  const speakBtn = card.querySelector(".btn-speak");
+  setButtonContent(speakBtn, ICONS.volume, "Escuchar guía");
+  speakBtn.addEventListener("click", () => {
     speakText(`${guide.title}. ${guide.steps.join(". ")}`);
   });
   guidesList.appendChild(card);
