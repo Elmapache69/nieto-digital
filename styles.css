@@ -49,13 +49,20 @@ body {
   color: #ffffff;
   padding: 14px 16px;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px 12px;
   position: sticky;
   top: 0;
   z-index: 10;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.a11y-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 .brand {
@@ -89,11 +96,11 @@ body {
   color: var(--primary-dark);
   border: 2px solid #ffffff;
   border-radius: 12px;
-  padding: 10px 12px;
-  font-size: 0.85rem;
+  padding: 10px 14px;
+  font-size: 0.9rem;
   font-weight: 700;
   cursor: pointer;
-  min-height: 46px;
+  min-height: 54px;
 }
 
 .a11y-btn[aria-pressed="true"] {
@@ -103,7 +110,7 @@ body {
 }
 
 .main-content {
-  padding: 16px;
+  padding: 16px 16px 88px;
   flex: 1;
 }
 
@@ -397,10 +404,10 @@ body {
   background: #eff6ff;
   color: var(--primary-dark);
   border: 2px solid #93c5fd;
-  min-height: 46px;
-  padding: 8px 14px;
-  border-radius: 10px;
-  font-size: 0.92rem;
+  min-height: 54px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  font-size: 0.95rem;
   font-weight: 700;
   cursor: pointer;
 }
@@ -437,4 +444,154 @@ body {
   color: var(--muted);
   margin-top: 10px;
   margin-bottom: 0;
+}
+
+/* Contacto familiar de confianza */
+.family-card {
+  border-color: var(--primary);
+}
+
+.family-form {
+  margin-top: 12px;
+}
+
+.family-form .field-label {
+  margin-top: 12px;
+}
+
+.text-input {
+  width: 100%;
+  min-height: 54px;
+  font-family: inherit;
+  font-size: 1rem;
+  padding: 12px 14px;
+  border: 2px solid #9ca3af;
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.family-summary {
+  margin: 12px 0 4px;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--success-bg);
+  border: 2px solid var(--success);
+}
+
+.form-error {
+  margin: 10px 0 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--danger-bg);
+  border: 2px solid var(--danger);
+  color: var(--danger);
+  font-weight: 700;
+}
+
+/* Botón flotante para detener lectura en voz alta */
+.btn-stop-speech {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 50;
+  min-height: 56px;
+  padding: 12px 24px;
+  border-radius: 999px;
+  border: 3px solid #ffffff;
+  background: #991b1b;
+  color: #ffffff;
+  font-size: 1.05rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+}
+
+/* Modo Alto Contraste (WCAG AAA) */
+body.high-contrast {
+  --bg: #000000;
+  --surface: #000000;
+  --text: #ffffff;
+  --muted: #fde047;
+  --primary: #fde047;
+  --primary-dark: #000000;
+  --danger: #fde047;
+  --danger-bg: #000000;
+  --warning: #fde047;
+  --warning-bg: #000000;
+  --success: #fde047;
+  --success-bg: #000000;
+  --whatsapp: #fde047;
+  --border: #fde047;
+  background: #000000;
+  color: #ffffff;
+}
+
+body.high-contrast .topbar {
+  background: #000000;
+  color: #ffffff;
+  border-bottom: 3px solid #fde047;
+}
+
+body.high-contrast .brand-subtitle,
+body.high-contrast .welcome-sub,
+body.high-contrast .section-intro,
+body.high-contrast .small-note,
+body.high-contrast .card-text small {
+  color: #fde047;
+}
+
+body.high-contrast .a11y-btn,
+body.high-contrast .btn-back,
+body.high-contrast .btn-secondary,
+body.high-contrast .btn-speak {
+  background: #000000;
+  color: #ffffff;
+  border: 2px solid #fde047;
+}
+
+body.high-contrast .a11y-btn[aria-pressed="true"],
+body.high-contrast .btn-primary,
+body.high-contrast .btn-whatsapp,
+body.high-contrast .badge-danger {
+  background: #fde047;
+  color: #000000;
+  border: 2px solid #fde047;
+}
+
+body.high-contrast .menu-card,
+body.high-contrast .panel,
+body.high-contrast .info-card,
+body.high-contrast .install-banner,
+body.high-contrast .check-item,
+body.high-contrast .result-box,
+body.high-contrast .golden-rule,
+body.high-contrast .family-summary,
+body.high-contrast .form-error {
+  background: #000000;
+  color: #ffffff;
+  border: 2px solid #fde047;
+}
+
+body.high-contrast .scam-textarea,
+body.high-contrast .text-input {
+  background: #000000;
+  color: #ffffff;
+  border: 2px solid #fde047;
+}
+
+body.high-contrast .scam-textarea::placeholder,
+body.high-contrast .text-input::placeholder {
+  color: #d1d5db;
+}
+
+body.high-contrast .price-tag {
+  color: #fde047;
+}
+
+body.high-contrast .btn-stop-speech {
+  background: #fde047;
+  color: #000000;
+  border: 3px solid #ffffff;
 }

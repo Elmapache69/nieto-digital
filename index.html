@@ -21,9 +21,14 @@
           <p class="brand-subtitle">Melipilla · Ayuda segura</p>
         </div>
       </div>
-      <button id="btn-font-size" class="a11y-btn" type="button" aria-pressed="false">
-        A+ Letra grande
-      </button>
+      <div class="a11y-actions" role="group" aria-label="Opciones de lectura y pantalla">
+        <button id="btn-font-size" class="a11y-btn" type="button" aria-pressed="false">
+          A+ Letra grande
+        </button>
+        <button id="btn-high-contrast" class="a11y-btn" type="button" aria-pressed="false">
+          🌓 Alto contraste
+        </button>
+      </div>
     </header>
 
     <main id="main-content" class="main-content">
@@ -141,6 +146,62 @@
         <button class="btn-back" data-nav="home" type="button">⬅️ Volver al inicio</button>
         <h2 class="section-title">📞 Pedir ayuda</h2>
 
+        <div class="panel family-card">
+          <h3>👨‍👩‍👧 Mi contacto familiar de confianza</h3>
+          <p class="small-note">Guarde el número de un hijo, nieto o familiar para llamarlo o escribirle con un toque.</p>
+
+          <div id="family-saved" class="family-saved hidden">
+            <p class="family-summary">
+              Contacto guardado: <strong id="family-display-name"></strong> (<span id="family-display-phone"></span>)
+            </p>
+            <a id="btn-family-wa" class="btn btn-whatsapp full-width" href="#" target="_blank" rel="noopener">
+              💬 Escribir por WhatsApp
+            </a>
+            <a id="btn-family-call" class="btn btn-primary full-width" href="#">
+              📞 Llamar ahora
+            </a>
+            <button id="btn-family-edit" class="btn btn-secondary full-width" type="button">
+              ✏️ Cambiar contacto
+            </button>
+          </div>
+
+          <form id="family-form" class="family-form" novalidate>
+            <label for="family-name" class="field-label">
+              <strong>Nombre del familiar</strong>
+            </label>
+            <input
+              id="family-name"
+              class="text-input"
+              type="text"
+              placeholder="Ejemplo: Camila"
+              autocomplete="name"
+            />
+
+            <label for="family-phone" class="field-label">
+              <strong>Celular / WhatsApp (9 dígitos)</strong>
+            </label>
+            <input
+              id="family-phone"
+              class="text-input"
+              type="tel"
+              inputmode="numeric"
+              placeholder="Ejemplo: 912345678"
+              autocomplete="tel"
+            />
+
+            <p id="family-error" class="form-error hidden" role="alert"></p>
+
+            <div class="btn-row">
+              <button id="btn-family-save" class="btn btn-primary" type="submit">
+                💾 Guardar contacto
+              </button>
+              <button id="btn-family-cancel" class="btn btn-secondary hidden" type="button">
+                Cancelar
+              </button>
+            </div>
+          </form>
+        </div>
+
         <div class="panel">
           <h3>Escribir a Nieto Digital</h3>
           <p>¿Tiene dudas con un mensaje o necesita que vayamos a su casa en Melipilla?</p>
@@ -175,6 +236,10 @@
     </main>
   </div>
 
-  <script src="app.js"></script>
+  <button id="btn-stop-speech" class="btn-stop-speech hidden" type="button">
+    ⏹️ Detener voz
+  </button>
+
+  <script type="module" src="app.js"></script>
 </body>
 </html>

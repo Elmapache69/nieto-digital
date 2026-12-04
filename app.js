@@ -1,3 +1,6 @@
+import { analyzeScamText, analyzeChecklist } from "./src/scam-detector.js";
+import { ALERTS, GUIDES } from "./src/data.js";
+
 // =============================================================
 // CONFIGURACIÓN PERSONAL (cambia este número por tu WhatsApp)
 // Formato internacional sin "+" ni espacios. Ej: 56912345678
@@ -7,77 +10,11 @@ const CONFIG = {
   brandName: "Nieto Digital Melipilla"
 };
 
-// Alertas de estafas reales frecuentes en Chile
-const ALERTS = [
-  {
-    id: "banco-sms",
-    badge: "MUY FRECUENTE",
-    title: "Mensaje falso del banco (SMS o WhatsApp)",
-    summary:
-      "Llega un mensaje que dice 'Su cuenta fue bloqueada' o 'Tiene un cargo desconocido' con un enlace azul. Nunca apriete ese enlace: los bancos no piden claves por mensaje."
-  },
-  {
-    id: "codigo-whatsapp",
-    badge: "MUY FRECUENTE",
-    title: "Robo de WhatsApp con código de 6 dígitos",
-    summary:
-      "Le llega un SMS con un código de 6 números y alguien le pide que se lo reenvíe porque se equivocó. Nunca entregue ese código: sirve para robarle su WhatsApp."
-  },
-  {
-    id: "hijo-nuevo-numero",
-    badge: "ESTAFA DE FAMILIAR",
-    title: "'Hola mamá, cambié de número, necesito plata'",
-    summary:
-      "Le escriben de un número desconocido haciéndose pasar por un hijo en apuros. Antes de hacer nada, llame usted al número antiguo de su familiar."
-  },
-  {
-    id: "paquete-retenido",
-    badge: "SMS FALSO",
-    title: "Paquete retenido o aduana por pagar",
-    summary:
-      "Dice que tiene una encomienda detenida y pide pagar un monto pequeño con tarjeta en un enlace. Es falso y buscan robarle los datos de su tarjeta."
-  }
-];
-
-// Guías paso a paso en lenguaje simple
-const GUIDES = [
-  {
-    id: "antiestafas",
-    title: "1. Tres reglas para no caer en estafas",
-    steps: [
-      "Si el mensaje trae un enlace azul desconocido, no lo toque.",
-      "Si lo apuran diciendo 'hágalo ahora mismo', desconfíe y cuelgue.",
-      "Antes de transferir o dar datos, pregúntele a un hijo o a Nieto Digital."
-    ]
-  },
-  {
-    id: "verificacion-whatsapp",
-    title: "2. Proteger su WhatsApp (verificación en dos pasos)",
-    steps: [
-      "Abra WhatsApp y toque los tres puntitos arriba a la derecha.",
-      "Entre a Ajustes, luego a Cuenta y toque Verificación en dos pasos.",
-      "Toque Activar y elija un número secreto de 6 dígitos. Anótelo en un cuaderno en su casa."
-    ]
-  },
-  {
-    id: "clave-unica",
-    title: "3. Clave Única y trámites seguros",
-    steps: [
-      "Su Clave Única es personal: nunca se la dicte a nadie por teléfono.",
-      "Entre solo desde páginas oficiales que terminan en punto gob punto cl, como chileatiende.gob.cl.",
-      "Si no recuerda su clave, puede recuperarla en chileatiende.gob.cl o en oficina."
-    ]
-  },
-  {
-    id: "banca-segura",
-    title: "4. Revisar el banco sin riesgos",
-    steps: [
-      "Use siempre la aplicación oficial de su banco, nunca enlaces que llegan por mensaje.",
-      "Para mirar su saldo no necesita entregar claves a terceros.",
-      "Si pierde su tarjeta o sospecha un engaño, llame de inmediato al número de emergencia atrás de su tarjeta."
-    ]
-  }
-];
+const STORAGE_KEYS = {
+  largeFont: "nieto_large_font",
+  highContrast: "nieto_high_contrast",
+  familyContact: "nieto_family_contact"
+};
 
 // --- Navegación ---
 const views = document.querySelectorAll(".view");
@@ -99,9 +36,9 @@ document.addEventListener("click", (e) => {
   }
 });
 
-// --- Accesibilidad: letra grande ---
+// --- Accesibilidad: letra grande y alto contraste ---
 const btnFont = document.getElementById("btn-font-size");
-if (localStorage.getItem("nieto_large_font") === "1") {
+if (localStorage.getItem(STORAGE_KEYS.largeFont) === "1") {
   document.body.classList.add("large-font");
   btnFont.setAttribute("aria-pressed", "true");
 }
@@ -109,14 +46,35 @@ if (localStorage.getItem("nieto_large_font") === "1") {
 btnFont.addEventListener("click", () => {
   const isLarge = document.body.classList.toggle("large-font");
   btnFont.setAttribute("aria-pressed", String(isLarge));
-  localStorage.setItem("nieto_large_font", isLarge ? "1" : "0");
+  localStorage.setItem(STORAGE_KEYS.largeFont, isLarge ? "1" : "0");
+});
+
+const btnHighContrast = document.getElementById("btn-high-contrast");
+if (localStorage.getItem(STORAGE_KEYS.highContrast) === "1") {
+  document.body.classList.add("high-contrast");
+  btnHighContrast.setAttribute("aria-pressed", "true");
+}
+
+btnHighContrast.addEventListener("click", () => {
+  const isContrast = document.body.classList.toggle("high-contrast");
+  btnHighContrast.setAttribute("aria-pressed", String(isContrast));
+  localStorage.setItem(STORAGE_KEYS.highContrast, isContrast ? "1" : "0");
 });
 
 // --- Lectura en voz alta (Web Speech API) ---
+const btnStopSpeech = document.getElementById("btn-stop-speech");
+let activeUtterance = null;
+
+function setStopSpeechVisible(visible) {
+  btnStopSpeech.classList.toggle("hidden", !visible);
+}
+
 function stopSpeech() {
+  activeUtterance = null;
   if ("speechSynthesis" in window) {
     window.speechSynthesis.cancel();
   }
+  setStopSpeechVisible(false);
 }
 
 function speakText(text) {
@@ -128,12 +86,34 @@ function speakText(text) {
   const utterance = new SpeechSynthesisUtterance(text);
   utterance.lang = "es-CL";
   utterance.rate = 0.92;
+  activeUtterance = utterance;
+
+  utterance.onend = () => {
+    if (activeUtterance === utterance) {
+      activeUtterance = null;
+      setStopSpeechVisible(false);
+    }
+  };
+  utterance.onerror = () => {
+    if (activeUtterance === utterance) {
+      activeUtterance = null;
+      setStopSpeechVisible(false);
+    }
+  };
+
+  setStopSpeechVisible(true);
   window.speechSynthesis.speak(utterance);
 }
 
+btnStopSpeech.addEventListener("click", stopSpeech);
+
 // --- Enlaces de WhatsApp ---
+function buildWhatsAppUrlForNumber(phone, message) {
+  return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+}
+
 function buildWhatsAppUrl(message) {
-  return `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
+  return buildWhatsAppUrlForNumber(CONFIG.whatsappNumber, message);
 }
 
 document.getElementById("wa-direct-link").href = buildWhatsAppUrl(
@@ -143,83 +123,206 @@ document.getElementById("wa-member-link").href = buildWhatsAppUrl(
   "Hola Nieto Digital, quiero inscribirme en la Membresía Escudo Digital ($5.000 al año)."
 );
 
+// --- Contacto familiar de confianza ---
+function normalizeChileanPhone(rawPhone) {
+  let digits = String(rawPhone || "").replace(/\D/g, "");
+  if (digits.startsWith("0") && digits.length === 10) {
+    digits = digits.slice(1);
+  }
+  if (digits.length === 9 && digits.startsWith("9")) {
+    return `56${digits}`;
+  }
+  if (digits.length === 11 && digits.startsWith("569")) {
+    return digits;
+  }
+  if (digits.length === 8) {
+    return `569${digits}`;
+  }
+  if (digits.length >= 10 && digits.startsWith("56")) {
+    return digits;
+  }
+  return "";
+}
+
+function getFamilyContact() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEYS.familyContact);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    const name = typeof parsed?.name === "string" ? parsed.name.trim() : "";
+    const phone = normalizeChileanPhone(parsed?.phone);
+    if (!name || !phone) return null;
+    return { name, phone };
+  } catch {
+    return null;
+  }
+}
+
+function saveFamilyContact(name, phone) {
+  localStorage.setItem(
+    STORAGE_KEYS.familyContact,
+    JSON.stringify({ name: name.trim(), phone })
+  );
+}
+
+const familySavedBox = document.getElementById("family-saved");
+const familyForm = document.getElementById("family-form");
+const familyNameInput = document.getElementById("family-name");
+const familyPhoneInput = document.getElementById("family-phone");
+const familyDisplayName = document.getElementById("family-display-name");
+const familyDisplayPhone = document.getElementById("family-display-phone");
+const btnFamilyWa = document.getElementById("btn-family-wa");
+const btnFamilyCall = document.getElementById("btn-family-call");
+const btnFamilyEdit = document.getElementById("btn-family-edit");
+const btnFamilyCancel = document.getElementById("btn-family-cancel");
+const familyError = document.getElementById("family-error");
+
+function showFamilyError(message) {
+  if (!message) {
+    familyError.textContent = "";
+    familyError.classList.add("hidden");
+    return;
+  }
+  familyError.textContent = message;
+  familyError.classList.remove("hidden");
+}
+
+function renderFamilyCard() {
+  const contact = getFamilyContact();
+  showFamilyError("");
+
+  if (contact) {
+    familyDisplayName.textContent = contact.name;
+    familyDisplayPhone.textContent = `+${contact.phone}`;
+    btnFamilyWa.textContent = `💬 Escribir a ${contact.name} por WhatsApp`;
+    btnFamilyWa.href = buildWhatsAppUrlForNumber(
+      contact.phone,
+      `Hola ${contact.name}, ¿me puedes ayudar con una duda en mi celular?`
+    );
+    btnFamilyCall.textContent = `📞 Llamar a ${contact.name}`;
+    btnFamilyCall.href = `tel:+${contact.phone}`;
+
+    familySavedBox.classList.remove("hidden");
+    familyForm.classList.add("hidden");
+    btnFamilyCancel.classList.add("hidden");
+  } else {
+    familySavedBox.classList.add("hidden");
+    familyForm.classList.remove("hidden");
+    btnFamilyCancel.classList.add("hidden");
+  }
+}
+
+familyForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const name = familyNameInput.value.trim();
+  const normalizedPhone = normalizeChileanPhone(familyPhoneInput.value);
+
+  if (!name) {
+    showFamilyError("Por favor escriba el nombre de su familiar.");
+    familyNameInput.focus();
+    return;
+  }
+  if (!normalizedPhone) {
+    showFamilyError(
+      "Por favor escriba un celular válido de 9 dígitos (ejemplo: 912345678)."
+    );
+    familyPhoneInput.focus();
+    return;
+  }
+
+  saveFamilyContact(name, normalizedPhone);
+  renderFamilyCard();
+});
+
+btnFamilyEdit.addEventListener("click", () => {
+  const contact = getFamilyContact();
+  if (contact) {
+    familyNameInput.value = contact.name;
+    familyPhoneInput.value = contact.phone.startsWith("56")
+      ? contact.phone.slice(2)
+      : contact.phone;
+  }
+  showFamilyError("");
+  familySavedBox.classList.add("hidden");
+  familyForm.classList.remove("hidden");
+  btnFamilyCancel.classList.remove("hidden");
+  familyNameInput.focus();
+});
+
+btnFamilyCancel.addEventListener("click", () => {
+  renderFamilyCard();
+});
+
+renderFamilyCard();
+
 // --- Verificador de estafas ---
 const scamInput = document.getElementById("scam-text");
 const resultBox = document.getElementById("checker-result");
 
 function renderResult(level, title, advice, sampleText) {
-  resultBox.className = `result-box result-${level}`;
-  const waMsg = sampleText
+  const visualLevel = level === "empty" ? "warning" : level;
+  resultBox.className = `result-box result-${visualLevel}`;
+  resultBox.innerHTML = "";
+
+  const heading = document.createElement("h3");
+  heading.textContent = title;
+
+  const body = document.createElement("p");
+  body.textContent = advice;
+
+  const speakRow = document.createElement("div");
+  speakRow.className = "btn-row";
+  const speakBtn = document.createElement("button");
+  speakBtn.type = "button";
+  speakBtn.className = "btn-speak";
+  speakBtn.id = "btn-speak-result";
+  speakBtn.textContent = "🔊 Escuchar";
+  speakBtn.addEventListener("click", () => {
+    speakText(`${title}. ${advice}`);
+  });
+  speakRow.appendChild(speakBtn);
+
+  resultBox.append(heading, body, speakRow);
+
+  const family = getFamilyContact();
+  if (family) {
+    const familyMsg = sampleText
+      ? `Hola ${family.name}, ¿me ayudas a revisar si esto es estafa? Me llegó este mensaje: "${sampleText}"`
+      : `Hola ${family.name}, tengo dudas con un mensaje o llamada sospechosa. ¿Podemos revisarlo?`;
+
+    const familyLink = document.createElement("a");
+    familyLink.className = "btn btn-whatsapp full-width";
+    familyLink.href = buildWhatsAppUrlForNumber(family.phone, familyMsg);
+    familyLink.target = "_blank";
+    familyLink.rel = "noopener";
+    familyLink.textContent = `💬 Preguntar a ${family.name}`;
+    resultBox.appendChild(familyLink);
+  }
+
+  const nietoMsg = sampleText
     ? `Hola Nieto Digital, ¿esto es estafa? Me llegó este mensaje: "${sampleText}"`
     : "Hola Nieto Digital, tengo dudas con un mensaje o llamada sospechosa.";
 
-  resultBox.innerHTML = `
-    <h3>${title}</h3>
-    <p>${advice}</p>
-    <div class="btn-row">
-      <button type="button" class="btn-speak" id="btn-speak-result">🔊 Escuchar</button>
-    </div>
-    <a class="btn btn-whatsapp full-width" href="${buildWhatsAppUrl(waMsg)}" target="_blank" rel="noopener">
-      💬 Consultar por WhatsApp
-    </a>
-  `;
-  resultBox.classList.remove("hidden");
+  const nietoLink = document.createElement("a");
+  nietoLink.className = "btn btn-whatsapp full-width";
+  nietoLink.href = buildWhatsAppUrl(nietoMsg);
+  nietoLink.target = "_blank";
+  nietoLink.rel = "noopener";
+  nietoLink.textContent = "💬 Consultar a Nieto Digital";
+  resultBox.appendChild(nietoLink);
 
-  document.getElementById("btn-speak-result").addEventListener("click", () => {
-    speakText(`${title}. ${advice}`);
-  });
+  resultBox.classList.remove("hidden");
 }
 
 document.getElementById("btn-analyze-text").addEventListener("click", () => {
   const raw = scamInput.value.trim();
-  if (!raw) {
-    renderResult(
-      "warning",
-      "⚠️ Escriba o pegue un mensaje primero",
-      "Si no puede copiar el mensaje, use la Opción 2 de abajo marcando las casillas.",
-      ""
-    );
-    return;
-  }
-
-  const text = raw.toLowerCase();
-  const reasons = [];
-
-  if (/(https?:\/\/|www\.|bit\.ly|tinyurl|\.xyz|\.top|\.click)/i.test(text)) {
-    reasons.push("trae un enlace para apretar");
-  }
-  if (/(c[oó]digo|6 d[ií]gitos|clave|pin|contrase[ñn]a|cvv|tarjeta)/i.test(text)) {
-    reasons.push("pide claves, códigos o datos de tarjeta");
-  }
-  if (/(urgente|inmediato|bloquead|suspendid|embargo|multa|retenid|premio|ganaste|bono)/i.test(text)) {
-    reasons.push("usa urgencia, amenazas o premios falsos");
-  }
-  if (/(cambi[eé] de n[uú]mero|transferencia|dep[oó]sito|bancoestado|santander|chilexpress|correos)/i.test(text)) {
-    reasons.push("nombra bancos, encomiendas o cambio de número");
-  }
-
-  if (reasons.length >= 2) {
-    renderResult(
-      "danger",
-      "🔴 ALERTA: Muy probable estafa",
-      `No responda ni apriete enlaces. Señales detectadas: ${reasons.join(", ")}. Bórrelo o consúltenos por WhatsApp.`,
-      raw
-    );
-  } else if (reasons.length === 1) {
-    renderResult(
-      "warning",
-      "🟡 TENGA CUIDADO: Puede ser engaño",
-      `Se detectó una señal de alerta (${reasons[0]}). No entregue datos y confirme primero con su familia o con Nieto Digital.`,
-      raw
-    );
-  } else {
-    renderResult(
-      "safe",
-      "🟢 No se ven señales típicas de estafa",
-      "Igual recuerde: nunca entregue claves, códigos de 6 números ni dinero sin confirmar antes.",
-      raw
-    );
-  }
+  const result = analyzeScamText(scamInput.value);
+  renderResult(
+    result.level,
+    result.title,
+    result.advice,
+    result.level !== "empty" ? raw : ""
+  );
 });
 
 document.getElementById("btn-clear-text").addEventListener("click", () => {
@@ -228,33 +331,12 @@ document.getElementById("btn-clear-text").addEventListener("click", () => {
 });
 
 document.getElementById("btn-analyze-checks").addEventListener("click", () => {
-  const link = document.getElementById("chk-link").checked;
-  const code = document.getElementById("chk-code").checked;
-  const urgent = document.getElementById("chk-urgent").checked;
-  const count = [link, code, urgent].filter(Boolean).length;
-
-  if (code || count >= 2) {
-    renderResult(
-      "danger",
-      "🔴 PELIGRO: Es casi seguro una estafa",
-      "Cuelgue o borre el mensaje de inmediato. Ningún banco ni institución seria pide códigos o claves así.",
-      ""
-    );
-  } else if (count === 1) {
-    renderResult(
-      "warning",
-      "🟡 PRECAUCIÓN: Mejor no responder todavía",
-      "Tómese 5 minutos y confirme llamando al número antiguo de su familiar o al teléfono oficial de su banco.",
-      ""
-    );
-  } else {
-    renderResult(
-      "warning",
-      "Marque al menos una opción",
-      "Si tiene dudas con un mensaje, tómele una foto a la pantalla y mándenosla por WhatsApp.",
-      ""
-    );
-  }
+  const result = analyzeChecklist({
+    hasLink: document.getElementById("chk-link").checked,
+    asksCodeOrKey: document.getElementById("chk-code").checked,
+    isUrgent: document.getElementById("chk-urgent").checked
+  });
+  renderResult(result.level, result.title, result.advice, "");
 });
 
 // --- Render de Alertas ---

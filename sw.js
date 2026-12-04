@@ -1,9 +1,11 @@
-const CACHE_NAME = "nieto-digital-v1";
+const CACHE_NAME = "nieto-digital-v2";
 const ASSETS = [
   "./",
   "./index.html",
   "./styles.css",
   "./app.js",
+  "./src/scam-detector.js",
+  "./src/data.js",
   "./manifest.webmanifest",
   "./icon.svg"
 ];
