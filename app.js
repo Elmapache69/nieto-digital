@@ -32,6 +32,19 @@ function stripLeadingEmojis(text) {
 
 // --- Navegación ---
 const views = document.querySelectorAll(".view");
+const bottomNavButtons = document.querySelectorAll(".bottom-nav-btn");
+
+function updateBottomNav(viewName) {
+  bottomNavButtons.forEach((btn) => {
+    const isActive = btn.dataset.nav === viewName;
+    btn.classList.toggle("active", isActive);
+    if (isActive) {
+      btn.setAttribute("aria-current", "page");
+    } else {
+      btn.removeAttribute("aria-current");
+    }
+  });
+}
 
 function showView(viewName) {
   stopSpeech();
@@ -39,6 +52,7 @@ function showView(viewName) {
   const target = document.getElementById(`view-${viewName}`);
   if (target) {
     target.classList.add("active");
+    updateBottomNav(viewName);
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 }
