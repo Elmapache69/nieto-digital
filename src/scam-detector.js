@@ -15,6 +15,28 @@ const URGENCY_OR_LURE_REGEX =
 const IMPERSONATION_REGEX =
   /(cambi[eé]\s+de\s+n[uú]mero|nuevo\s+n[uú]mero|soy\s+tu\s+hij[oa]|transferencia|dep[oó]sito|bancoestado|banco\s+estado|santander|bci|banco\s+de\s+chile|bancochile|falabella|scotiabank|ita[uú]|bice|coopeuch|tenpo|mach|correos\s+de\s+chile|correoschile|correos|chilexpress|blue\s*express|bluexpress|starken)/i;
 
+const OFFICIAL_INSTITUTION_DOMAINS = [
+  "bancoestado.cl",
+  "sii.cl",
+  "correos.cl",
+  "chilexpress.cl",
+  "santander.cl",
+  "bci.cl",
+  "bancochile.cl",
+  "fonasa.cl"
+];
+
+const IMPERSONATED_BRANDS = [
+  "bancoestado",
+  "chileatiende",
+  "fonasa",
+  "correos",
+  "chilexpress",
+  "santander",
+  "bancochile",
+  "sii"
+];
+
 /**
  * Extrae el nombre de dominio limpio desde un token de URL.
  * @param {string} token
@@ -30,27 +52,50 @@ function extractHostname(token) {
 }
 
 /**
- * Analiza los enlaces presentes en el texto distinguiendo dominios oficiales .gob.cl.
+ * Determina si el hostname pertenece a un dominio oficial del Estado o institución chilena.
+ * @param {string} host
+ * @returns {{ isGobCl: boolean, isOfficialInstitution: boolean }}
+ */
+function classifyOfficialHost(host) {
+  const isGobCl = /(?:^|\.)gob\.cl$/i.test(host);
+  const isOfficialInstitution = OFFICIAL_INSTITUTION_DOMAINS.some(
+    (domain) => host === domain || host.endsWith(`.${domain}`)
+  );
+  return { isGobCl, isOfficialInstitution };
+}
+
+/**
+ * Analiza los enlaces presentes en el texto distinguiendo dominios oficiales .gob.cl
+ * y detectando dominios falsos que imitan bancos o instituciones chilenas.
  * @param {string} text
- * @returns {{ hasSuspiciousLink: boolean, hasOfficialGobLink: boolean }}
+ * @returns {{ hasSuspiciousLink: boolean, hasOfficialGobLink: boolean, hasLookalikeDomain: boolean }}
  */
 function inspectLinks(text) {
   const matches = text.match(URL_TOKEN_REGEX) || [];
   let hasSuspiciousLink = false;
   let hasOfficialGobLink = false;
+  let hasLookalikeDomain = false;
 
   for (const token of matches) {
     const host = extractHostname(token);
     if (!host) continue;
 
-    if (/(?:^|\.)gob\.cl$/i.test(host)) {
+    const { isGobCl, isOfficialInstitution } = classifyOfficialHost(host);
+
+    if (isGobCl) {
       hasOfficialGobLink = true;
     } else {
       hasSuspiciousLink = true;
+      if (
+        !isOfficialInstitution &&
+        IMPERSONATED_BRANDS.some((brand) => host.includes(brand))
+      ) {
+        hasLookalikeDomain = true;
+      }
     }
   }
 
-  return { hasSuspiciousLink, hasOfficialGobLink };
+  return { hasSuspiciousLink, hasOfficialGobLink, hasLookalikeDomain };
 }
 
 /**
@@ -75,7 +120,15 @@ export function analyzeScamText(rawText) {
   const reasons = [];
   let score = 0;
 
-  const { hasSuspiciousLink, hasOfficialGobLink } = inspectLinks(text);
+  const { hasSuspiciousLink, hasOfficialGobLink, hasLookalikeDomain } =
+    inspectLinks(text);
+
+  if (hasLookalikeDomain) {
+    reasons.push(
+      "usa una página web falsa que imita a un banco o institución chilena"
+    );
+    score += 3;
+  }
 
   if (hasSuspiciousLink) {
     reasons.push("trae un enlace sospechoso o acortado para apretar");

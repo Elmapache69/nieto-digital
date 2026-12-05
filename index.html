@@ -170,6 +170,14 @@
             </button>
             <button id="btn-clear-text" class="btn btn-secondary" type="button">Borrar</button>
           </div>
+
+          <div class="demo-section">
+            <p class="demo-label">Ejemplos para practicar:</p>
+            <div class="demo-row">
+              <button id="btn-demo-scam" class="btn btn-secondary btn-demo" type="button">Probar SMS falso</button>
+              <button id="btn-demo-safe" class="btn btn-secondary btn-demo" type="button">Probar mensaje normal</button>
+            </div>
+          </div>
         </div>
 
         <div class="panel">
@@ -230,6 +238,47 @@
           </svg>
           <span>Guías paso a paso</span>
         </h2>
+
+        <div class="panel shield-card">
+          <h3 class="title-with-icon">
+            <svg class="ui-icon title-icon-primary" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>
+              <path d="m9 12 2 2 4-4"/>
+            </svg>
+            <span>Mi escudo personal</span>
+          </h3>
+          <p id="shield-summary" class="shield-summary">Lleva 0 de 4 pasos listos</p>
+          <div
+            id="shield-progressbar"
+            class="progress-track"
+            role="progressbar"
+            aria-label="Progreso de mi escudo personal"
+            aria-valuemin="0"
+            aria-valuemax="4"
+            aria-valuenow="0"
+          >
+            <div id="shield-progress-fill" class="progress-fill"></div>
+          </div>
+          <div id="shield-checklist" class="shield-checklist">
+            <label class="check-item">
+              <input type="checkbox" data-shield-step="0" />
+              <span>Activé la verificación en 2 pasos en WhatsApp</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" data-shield-step="1" />
+              <span>Guardé mi contacto familiar de confianza</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" data-shield-step="2" />
+              <span>Sé que ningún banco pide claves por enlace</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" data-shield-step="3" />
+              <span>Anoté mis claves en un cuaderno en casa</span>
+            </label>
+          </div>
+        </div>
+
         <div id="guides-list" class="stack-list"></div>
       </section>
 
@@ -341,6 +390,17 @@
           </ul>
           <a id="wa-member-link" class="btn btn-primary full-width" href="#" target="_blank" rel="noopener">
             Quiero inscribirme ($5.000/año)
+          </a>
+        </div>
+
+        <div class="panel">
+          <h3>Compartir con su familia o vecinos</h3>
+          <p>Ayude a que más adultos mayores en Chile se protejan de estafas enviándoles esta aplicación.</p>
+          <a id="wa-share-link" class="btn btn-whatsapp full-width" href="#" target="_blank" rel="noopener">
+            <svg class="ui-icon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>
+            </svg>
+            <span>Compartir Nieto Digital por WhatsApp</span>
           </a>
         </div>
 

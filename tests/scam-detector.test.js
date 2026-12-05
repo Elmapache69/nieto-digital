@@ -161,3 +161,28 @@ test("manifest.webmanifest: es JSON válido y cumple campos mínimos de PWA", as
     assert.ok(icon.src.trim().length > 0, "cada icono debe tener src");
   }
 });
+
+test("analyzeScamText: dominio falso imitando institución chilena (SII) devuelve 'danger'", () => {
+  const message = "Revise su devolución en https://sii-devolucion-bono.cl/entrar";
+
+  const result = analyzeScamText(message);
+  assertScamResultShape(result, "danger");
+  assert.ok(result.reasons.length > 0);
+  assert.ok(result.score > 0);
+});
+
+test("analyzeScamText: dominio oficial .gob.cl sin urgencia ni solicitud de claves devuelve 'safe'", () => {
+  const message = "Puede revisar información en https://www.chileatiende.gob.cl/fichas";
+
+  const result = analyzeScamText(message);
+  assertScamResultShape(result, "safe");
+});
+
+test("analyzeScamText: dominio falso imitando banco chileno devuelve 'danger'", () => {
+  const message = "Ingrese a https://bancoestado-personas.com/clave";
+
+  const result = analyzeScamText(message);
+  assertScamResultShape(result, "danger");
+  assert.ok(result.reasons.length > 0);
+  assert.ok(result.score > 0);
+});

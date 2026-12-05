@@ -1,4 +1,4 @@
-const CACHE_NAME = "nieto-digital-v4";
+const CACHE_NAME = "nieto-digital-v5";
 const ASSETS = [
   "./",
   "./index.html",

@@ -14,7 +14,8 @@ const CONFIG = {
 const STORAGE_KEYS = {
   largeFont: "nieto_large_font",
   highContrast: "nieto_high_contrast",
-  familyContact: "nieto_family_contact"
+  familyContact: "nieto_family_contact",
+  shieldChecklist: "nieto_shield_checklist"
 };
 
 function setButtonContent(element, iconSvg, text) {
@@ -150,6 +151,9 @@ document.getElementById("wa-direct-link").href = buildWhatsAppUrl(
 document.getElementById("wa-member-link").href = buildWhatsAppUrl(
   "Hola Nieto Digital, quiero inscribirme en la Membresía Escudo Digital ($5.000 al año)."
 );
+document.getElementById("wa-share-link").href = `https://wa.me/?text=${encodeURIComponent(
+  "Hola, te recomiendo Nieto Digital: una aplicación gratuita y muy clara para revisar si un mensaje es estafa y proteger el celular. Ábrela aquí: https://elmapache69.github.io/nieto-digital/"
+)}`;
 
 // --- Contacto familiar de confianza ---
 function normalizeChileanPhone(rawPhone) {
@@ -359,7 +363,7 @@ function renderResult(level, title, advice, sampleText) {
   resultBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
 
-document.getElementById("btn-analyze-text").addEventListener("click", () => {
+function runTextAnalysis() {
   const raw = scamInput.value.trim();
   const result = analyzeScamText(scamInput.value);
   renderResult(
@@ -368,6 +372,19 @@ document.getElementById("btn-analyze-text").addEventListener("click", () => {
     result.advice,
     result.level !== "empty" ? raw : ""
   );
+}
+
+document.getElementById("btn-analyze-text").addEventListener("click", runTextAnalysis);
+
+document.getElementById("btn-demo-scam").addEventListener("click", () => {
+  scamInput.value =
+    "BancoEstado: su CuentaRUT fue bloqueada, ingrese urgente en https://bancoestado-seguridad.xyz";
+  runTextAnalysis();
+});
+
+document.getElementById("btn-demo-safe").addEventListener("click", () => {
+  scamInput.value = "Hola mamá, el domingo vamos a almorzar a Melipilla";
+  runTextAnalysis();
 });
 
 document.getElementById("btn-clear-text").addEventListener("click", () => {
@@ -403,22 +420,86 @@ ALERTS.forEach((item) => {
   alertsList.appendChild(card);
 });
 
-// --- Render de Guías ---
+// --- Mi escudo personal (Guías) ---
+const shieldCheckboxes = document.querySelectorAll("[data-shield-step]");
+const shieldSummary = document.getElementById("shield-summary");
+const shieldProgressBar = document.getElementById("shield-progressbar");
+const shieldProgressFill = document.getElementById("shield-progress-fill");
+
+function loadShieldChecklist() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEYS.shieldChecklist);
+    if (!raw) return [false, false, false, false];
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [false, false, false, false];
+    return [0, 1, 2, 3].map((i) => Boolean(parsed[i]));
+  } catch {
+    return [false, false, false, false];
+  }
+}
+
+function saveShieldChecklist(steps) {
+  localStorage.setItem(STORAGE_KEYS.shieldChecklist, JSON.stringify(steps));
+}
+
+function updateShieldUI(steps) {
+  const doneCount = steps.filter(Boolean).length;
+  const total = steps.length;
+  shieldSummary.textContent = `Lleva ${doneCount} de ${total} pasos listos`;
+  shieldProgressBar.setAttribute("aria-valuenow", String(doneCount));
+  shieldProgressFill.style.width = `${(doneCount / total) * 100}%`;
+}
+
+const initialShieldSteps = loadShieldChecklist();
+shieldCheckboxes.forEach((checkbox) => {
+  const index = Number(checkbox.dataset.shieldStep);
+  checkbox.checked = Boolean(initialShieldSteps[index]);
+  checkbox.addEventListener("change", () => {
+    const currentSteps = [0, 1, 2, 3].map((i) => {
+      const input = document.querySelector(`[data-shield-step="${i}"]`);
+      return Boolean(input && input.checked);
+    });
+    saveShieldChecklist(currentSteps);
+    updateShieldUI(currentSteps);
+  });
+});
+updateShieldUI(initialShieldSteps);
+
+// --- Render de Guías (Acordeones) ---
 const guidesList = document.getElementById("guides-list");
 GUIDES.forEach((guide) => {
-  const card = document.createElement("article");
-  card.className = "info-card";
-  const stepsHtml = guide.steps.map((s) => `<li>${s}</li>`).join("");
-  card.innerHTML = `
-    <h3>${guide.title}</h3>
-    <ol>${stepsHtml}</ol>
-    <button type="button" class="btn-speak"></button>
-  `;
-  const speakBtn = card.querySelector(".btn-speak");
+  const card = document.createElement("details");
+  card.className = "guide-card";
+
+  const summary = document.createElement("summary");
+  summary.className = "guide-summary";
+  const summaryTitle = document.createElement("span");
+  summaryTitle.textContent = guide.title;
+  const chevron = document.createElement("span");
+  chevron.className = "guide-chevron";
+  chevron.setAttribute("aria-hidden", "true");
+  chevron.innerHTML = ICONS.chevronRight;
+  summary.append(summaryTitle, chevron);
+
+  const body = document.createElement("div");
+  body.className = "guide-body";
+  const ol = document.createElement("ol");
+  guide.steps.forEach((stepText) => {
+    const li = document.createElement("li");
+    li.textContent = stepText;
+    ol.appendChild(li);
+  });
+
+  const speakBtn = document.createElement("button");
+  speakBtn.type = "button";
+  speakBtn.className = "btn-speak";
   setButtonContent(speakBtn, ICONS.volume, "Escuchar guía");
   speakBtn.addEventListener("click", () => {
     speakText(`${guide.title}. ${guide.steps.join(". ")}`);
   });
+
+  body.append(ol, speakBtn);
+  card.append(summary, body);
   guidesList.appendChild(card);
 });
 
